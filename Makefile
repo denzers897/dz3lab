@@ -16,10 +16,7 @@ program.o: program.c dz3.h
 functions.o: functions.c dz3.h
 	$(CC) $(CFLAGS) -c functions.c
 
-run: dz3
-	./dz3
-
 clean:
 	rm -f *.o dz3
 
-.PHONY: run clean
+.PHONY: clean
