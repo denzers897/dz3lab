@@ -18,14 +18,14 @@ int get_choice(void) {
     char extra;
 
     while (1) {
-        printf("выберите пункт 1-3: ");
+        printf("ваш выбор (1-3): ");
         if (fgets(line, sizeof(line), stdin) == NULL) {
             return 3;
         }
         if (sscanf(line, " %d %c", &choice, &extra) == 1 && choice >= 1 && choice <= 3) {
             return choice;
         }
-        printf("ошибка: введите 1, 2 или 3\n");
+        printf("неверный ввод, нужно ввести 1, 2 или 3\n");
     }
 }
 
@@ -36,7 +36,7 @@ int input_numbers(int **numbers, int *count) {
     int n = 0;
     int capacity = 0;
 
-    printf("введите целые числа через пробел: ");
+    printf("введите целые числа, разделяя их пробелами: ");
     if (fgets(line, sizeof(line), stdin) == NULL) {
         return 0;
     }
@@ -50,7 +50,7 @@ int input_numbers(int **numbers, int *count) {
     if (!has_newline) {
         if (!feof(stdin)) {
             clear_buffer();
-            printf("слишком длинная строка\n");
+            printf("строка слишком длинная, сократите ввод\n");
             return 0;
         }
     }
@@ -71,7 +71,7 @@ int input_numbers(int **numbers, int *count) {
         value = strtol(p, &end, 10);
         if (p == end || value < INT_MIN || value > INT_MAX ||
             (*end != '\0' && !isspace((unsigned char)*end))) {
-            printf("ошибка: нужны только целые числа через пробел\n");
+            printf("неверный ввод: допустимы только целые числа, разделённые пробелами\n");
             free(a);
             return 0;
         }
@@ -84,7 +84,7 @@ int input_numbers(int **numbers, int *count) {
             }
             temp = realloc(a, (size_t)capacity * sizeof(int));
             if (temp == NULL) {
-                printf("не хватает памяти\n");
+                printf("недостаточно памяти\n");
                 free(a);
                 return 0;
             }
@@ -95,7 +95,7 @@ int input_numbers(int **numbers, int *count) {
     }
 
     if (n == 0) {
-        printf("вы не ввели ни одного числа\n");
+        printf("числа не введены\n");
         free(a);
         return 0;
     }
