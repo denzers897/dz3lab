@@ -124,7 +124,7 @@ double measure_time(const int *a, int n, int use_merge) {
 void benchmark(void) {
     int sizes[] = {100, 500, 1000, 5000, 10000, 15000};
     int total = (int)(sizeof(sizes) / sizeof(sizes[0]));
-    printf("\nразмер       вставками, мс     слиянием, мс\n");
+    printf("\nкол-во чисел сорт. вставками(мс) сорт. слиянием(мс)\n");
 
     for (int i = 0; i < total; i++) {
         char filename[100];
@@ -146,7 +146,7 @@ void benchmark(void) {
             printf("недостаточно памяти для замера.\n");
             return;
         }
-        printf("%-12d %-17.6f %.6f\n", n, t1, t2);
+        printf("%-12d %-19.6f %.6f\n", n, t1, t2);
     }
 }
 
@@ -195,9 +195,9 @@ void run_program(int argc, char *argv[]) {
 
     while (1) {
         int choice;
-        printf("\n1. ввод чисел и сортировка\n");
-        printf("2. сравнение скорости двух сортировок\n");
-        printf("3. завершить работу\n");
+        printf("\n1 - ввод чисел с сортировкой\n");
+        printf("2 - сравнение скорости сортировок\n");
+        printf("3 - выйти\n");
         choice = get_choice();
 
         if (choice == 1) {
